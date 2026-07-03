@@ -1,0 +1,42 @@
+# Запуск всего приложения одной командой: docker compose up --build
+# Frontend доступен на http://localhost:8080, backend — на http://localhost:8000
+# Секреты берутся из файла .env (см. .env.example). В сам compose они не попадают.
+
+services:
+  backend:
+    build: ./backend
+    environment:
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      # Файл БД лежит в volume, чтобы данные переживали пересоздание контейнера.
+      DATABASE_URL: sqlite:////app/data/tickets.db
+      # Значения подставляются из .env; дефолты — только для запуска без .env.
+      SECRET_KEY: ${SECRET_KEY:-change-me-in-production}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin}
+    volumes:
+      - db-data:/app/data
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/api/health').status==200 else 1)"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8080/"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+
+volumes:
+  db-data:

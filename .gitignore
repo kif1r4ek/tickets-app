@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+backend/tickets.db
+backend/data/
+node_modules/
+frontend/dist/
+frontend/tsconfig.tsbuildinfo
+
+# Секреты: локальный .env не коммитим, шаблон .env.example — коммитим
+.env
+!.env.example
+.pytest_cache/
+.coverage
+.mypy_cache/
+.ruff_cache/
+frontend/coverage/
