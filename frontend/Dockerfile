@@ -1,7 +1,7 @@
 # Frontend: сборка Vite + раздача статики через nginx (+ проксирование /api).
 
 # --- Этап 1: сборка ---
-FROM node:20-alpine AS build
+FROM node:25-alpine AS build
 WORKDIR /app
 
 # Сначала манифесты — слой с npm ci кешируется, пока зависимости не менялись.
