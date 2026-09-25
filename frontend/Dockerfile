@@ -14,7 +14,7 @@ RUN npm run build
 # --- Этап 2: раздача ---
 # Образ nginx-unprivileged работает от непривилегированного пользователя (uid 101)
 # и слушает порт 8080 — root внутри контейнера не нужен.
-FROM nginxinc/nginx-unprivileged:1.27-alpine
+FROM nginxinc/nginx-unprivileged:1.29-alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist /usr/share/nginx/html
 
